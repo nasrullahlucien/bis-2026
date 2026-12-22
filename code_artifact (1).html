@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>พิธีเปิด BIS TALENT 2026 - โรงเรียนอิสลามบาเจาะวิทยา</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js for synthesized sound effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Prompt for elegant Thai typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background: radial-gradient(circle at center, #064e3b 0%, #022c22 60%, #01140f 100%);
+            overflow: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Animated glowing ring behind the logo */
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7), 0 0 40px 10px rgba(250, 204, 21, 0.3);
+            }
+            70% {
+                transform: scale(1.03);
+                box-shadow: 0 0 0 30px rgba(250, 204, 21, 0), 0 0 60px 20px rgba(250, 204, 21, 0.1);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(250, 204, 21, 0), 0 0 40px 10px rgba(250, 204, 21, 0.3);
+            }
+        }
+
+        .logo-glow {
+            animation: pulse-ring 2.5s infinite cubic-bezier(0.4, 0, 0.6, 1);
+        }
+
+        /* Floating animation for the logo */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Gold metallic text effect */
+        .text-gold {
+            background: linear-gradient(to bottom, #fef08a 0%, #eab308 50%, #ca8a04 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 4px 15px rgba(234, 179, 8, 0.3);
+        }
+
+        /* Button press effect */
+        .logo-btn:active {
+            transform: scale(0.92) !important;
+            transition: transform 0.1s ease;
+        }
+
+        /* Canvas overlays everything */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        /* Grand reveal animation */
+        @keyframes grand-reveal {
+            0% { opacity: 0; transform: scale(0.8) translateY(30px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .animate-reveal {
+            animation: grand-reveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        /* Starry background subtle twinkle */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #fef08a, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 90px 40px, #fef08a, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #ffffff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            opacity: 0.3;
+        }
+
+        /* Animated Showcase Video-like Carousel */
+        .showcase-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transform: scale(0.95) translateY(10px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+        .showcase-slide.active {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+        @keyframes wave {
+            0%, 100% { height: 12px; }
+            50% { height: 36px; }
+        }
+        .wave-bar {
+            animation: wave 1s ease-in-out infinite;
+        }
+        @keyframes bubble-rise {
+            0% { transform: translateY(0) scale(0.8); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-28px) scale(1.2); opacity: 0; }
+        }
+        .bubble {
+            animation: bubble-rise 2s ease-in infinite;
+        }
+        @keyframes glow-pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+        .glow-anim {
+            animation: glow-pulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex flex-col items-center justify-center relative text-white">
+
+    <!-- Subtle background stars -->
+    <div class="stars"></div>
+
+    <!-- Fireworks Canvas -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Main Container -->
+    <main class="relative z-10 flex flex-col items-center justify-center w-full max-w-5xl px-4 text-center">
+        
+        <!-- Header Text (Before Opening) -->
+        <div id="pre-open-header" class="mb-6 md:mb-10 transition-all duration-700">
+            <p class="text-emerald-200 text-lg md:text-2xl font-light tracking-widest mb-2 uppercase">
+                พิธีเปิด
+            </p>
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-gold leading-tight drop-shadow-lg">
+                BIS TALENT 2026
+            </h1>
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-semibold text-white mt-2 tracking-wide">
+                ครั้งที่ 17 ประจำปีการศึกษา 2569
+            </h2>
+            <p class="text-emerald-300 text-base md:text-xl mt-2 font-medium">
+                23-24 ธันวาคม 2569
+            </p>
+            <p class="text-emerald-200 text-sm md:text-lg mt-1">
+                ณ โรงเรียนอิสลามบาเจาะวิทยา
+            </p>
+        </div>
+
+        <!-- Logo Button Container -->
+        <div class="relative flex items-center justify-center my-4">
+            <button id="launch-btn" 
+                    onclick="triggerOpeningCeremony()"
+                    class="logo-btn logo-float relative group cursor-pointer focus:outline-none rounded-full transition-transform duration-300 hover:scale-105"
+                    aria-label="กดที่โลโก้โรงเรียนเพื่อเปิดงาน">
+                
+                <!-- Glowing outer ring -->
+                <div id="logo-aura" class="absolute inset-0 rounded-full logo-glow pointer-events-none"></div>
+
+                <!-- School Logo Recreated in High-Res Crisp SVG (Matches the provided image) -->
+                <div class="w-56 h-56 sm:w-64 sm:h-64 md:w-80 md:h-80 rounded-full shadow-2xl overflow-hidden bg-white relative z-10 border-4 border-yellow-400">
+                    <svg viewBox="0 0 500 500" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <!-- Gold Gradient for Outer Ring -->
+                            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fceb7e"/>
+                                <stop offset="25%" stop-color="#d4a017"/>
+                                <stop offset="50%" stop-color="#fff4a3"/>
+                                <stop offset="75%" stop-color="#b8860b"/>
+                                <stop offset="100%" stop-color="#f5d061"/>
+                            </linearGradient>
+                            <!-- Text Paths -->
+                            <path id="topArc" d="M 85,250 A 165,165 0 0,1 415,250" />
+                            <path id="bottomArc" d="M 75,260 A 175,175 0 0,0 425,260" />
+                        </defs>
+
+                        <!-- Outer Gold Ring -->
+                        <circle cx="250" cy="250" r="245" fill="url(#goldGrad)" stroke="#a67c00" stroke-width="2"/>
+                        
+                        <!-- Thin Blue & Purple Accent Rings -->
+                        <circle cx="250" cy="250" r="208" fill="none" stroke="#c026d3" stroke-width="5"/>
+                        <circle cx="250" cy="250" r="203" fill="none" stroke="#0284c7" stroke-width="5"/>
+
+                        <!-- Green Band -->
+                        <circle cx="250" cy="250" r="198" fill="#0d9b49" />
+
+                        <!-- Inner Yellow Circle -->
+                        <circle cx="250" cy="250" r="142" fill="#f5e038" stroke="#0284c7" stroke-width="3"/>
+
+                        <!-- Top Thai Text -->
+                        <text font-family="Prompt, sans-serif" font-weight="700" font-size="37" fill="#ffffff" letter-spacing="1">
+                            <textPath href="#topArc" startOffset="50%" text-anchor="middle">
+                                โรงเรียนอิสลามบาเจาะวิทยา
+                            </textPath>
+                        </text>
+
+                        <!-- Bottom Thai Text -->
+                        <text font-family="Prompt, sans-serif" font-weight="700" font-size="31" fill="#ffffff" letter-spacing="0.5">
+                            <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">
+                                อำเภอบันนังสตา จังหวัดยะลา
+                            </textPath>
+                        </text>
+
+                        <!-- Left and Right Stars -->
+                        <polygon points="62,240 66,251 78,251 68,258 72,269 62,262 52,269 56,258 46,251 58,251" fill="#f5e038"/>
+                        <polygon points="438,240 442,251 454,251 444,258 448,269 438,262 428,269 432,258 422,251 434,251" fill="#f5e038"/>
+
+                        <!-- Arabic Text Top: رَبِّ زِدْنِي عِلْمًا -->
+                        <text x="250" y="155" font-family="Arial, sans-serif" font-weight="bold" font-size="26" fill="#064e3b" text-anchor="middle" direction="rtl">
+                            رَبِّ زِدْنِي عِلْمًا
+                        </text>
+
+                        <!-- Open Book Icon -->
+                        <g transform="translate(155, 175)">
+                            <!-- Book Cover / Shadow -->
+                            <path d="M 10,130 L 95,140 L 180,130 L 170,15 L 95,25 L 20,15 Z" fill="#1e293b"/>
+                            <!-- Left Pages -->
+                            <path d="M 15,122 L 95,132 L 95,22 L 22,12 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+                            <!-- Right Pages -->
+                            <path d="M 175,122 L 95,132 L 95,22 L 168,12 Z" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+                            <!-- Page thickness lines -->
+                            <path d="M 12,126 L 95,136 L 178,126" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <path d="M 10,130 L 95,140 L 180,130" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <!-- Center Spine -->
+                            <line x1="95" y1="22" x2="95" y2="140" stroke="#0f172a" stroke-width="3"/>
+                        </g>
+
+                        <!-- Arabic Text Bottom: الْمَدْرَسَةُ الدِّينِيَّةُ الْإِسْلَامِيَّةُ -->
+                        <text x="250" y="348" font-family="Arial, sans-serif" font-weight="bold" font-size="20" fill="#064e3b" text-anchor="middle" direction="rtl">
+                            الْمَدْرَسَةُ الدِّينِيَّةُ الْإِسْلَامِيَّةُ
+                        </text>
+                    </svg>
+                </div>
+            </button>
+        </div>
+
+        <!-- Prompt to Press (Before Opening) -->
+        <div id="press-prompt" class="mt-6 md:mt-8 transition-opacity duration-500">
+            <div class="inline-flex items-center gap-2 bg-emerald-900/70 border border-yellow-400/50 backdrop-blur-sm px-6 py-3 rounded-full shadow-lg animate-pulse">
+                <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path>
+                </svg>
+                <span class="text-yellow-100 text-base md:text-xl font-medium">
+                    กรุณากดที่ตราสัญลักษณ์โรงเรียนเพื่อเปิดพิธี
+                </span>
+            </div>
+        </div>
+
+        <!-- Post-Opening Grand Celebration Message (Hidden initially) -->
+        <div id="post-open-message" class="hidden mt-4 md:mt-6 w-full max-w-2xl">
+            <div class="animate-reveal">
+                <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold text-gold drop-shadow-[0_5px_15px_rgba(234,179,8,0.6)]">
+                    พิธีเปิด BIS TALENT 2026
+                </h1>
+                <p class="text-lg sm:text-xl md:text-2xl text-white font-semibold mt-1 tracking-wide drop-shadow-md">
+                    ครั้งที่ 17 ประจำปีการศึกษา 2569
+                </p>
+
+                <!-- Animated Video-style Showcase Box -->
+                <div class="relative w-full h-44 sm:h-48 mt-4 rounded-2xl bg-emerald-950/80 border border-yellow-400/50 backdrop-blur-md shadow-2xl overflow-hidden">
+                    
+                    <!-- Slide 1: การแข่งขันอนาซีด (Anasheed) -->
+                    <div class="showcase-slide active flex items-center justify-center gap-4 sm:gap-8 px-4 sm:px-8" data-index="0">
+                        <svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 drop-shadow-lg">
+                            <!-- Background Aura -->
+                            <circle cx="60" cy="60" r="50" fill="#065f46" opacity="0.6"/>
+                            <!-- Student Boy (Left) wearing Songkok/Kupiyah -->
+                            <path d="M 32,75 Q 32,60 45,60 Q 58,60 58,75 L 58,105 L 32,105 Z" fill="#10b981"/>
+                            <circle cx="45" cy="48" r="11" fill="#fcd34d"/>
+                            <path d="M 34,46 Q 45,32 56,46 Z" fill="#064e3b"/> <!-- Kupiyah -->
+                            <rect x="37" y="42" width="16" height="4" fill="#facc15" rx="2"/>
+                            <!-- Student Girl (Right) wearing Hijab -->
+                            <path d="M 65,75 Q 65,58 78,58 Q 91,58 91,75 L 91,105 L 65,105 Z" fill="#059669"/>
+                            <path d="M 66,52 Q 66,34 78,34 Q 90,34 90,52 L 94,72 Q 78,78 62,72 Z" fill="#fef08a"/> <!-- Hijab -->
+                            <circle cx="78" cy="49" r="9.5" fill="#fde68a"/>
+                            <!-- Microphone -->
+                            <line x1="61" y1="68" x2="61" y2="105" stroke="#cbd5e1" stroke-width="2.5"/>
+                            <rect x="57" y="59" width="8" height="11" rx="4" fill="#facc15"/>
+                        </svg>
+                        <div class="text-left">
+                            <span class="text-xs sm:text-sm font-semibold text-yellow-400 tracking-wider uppercase">กิจกรรมไฮไลท์ 1/4</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">การแข่งขันอนาซีด</h3>
+                            <p class="text-xs sm:text-sm text-emerald-200 mt-1">ประชันเสียงร้องอิสลามอันไพเราะ</p>
+                            <!-- Animated Sound Waves -->
+                            <div class="flex items-end gap-1.5 h-10 mt-2">
+                                <div class="w-2 bg-yellow-400 rounded-full wave-bar" style="animation-delay: 0.1s"></div>
+                                <div class="w-2 bg-emerald-400 rounded-full wave-bar" style="animation-delay: 0.3s"></div>
+                                <div class="w-2 bg-yellow-300 rounded-full wave-bar" style="animation-delay: 0.0s"></div>
+                                <div class="w-2 bg-emerald-300 rounded-full wave-bar" style="animation-delay: 0.4s"></div>
+                                <div class="w-2 bg-yellow-400 rounded-full wave-bar" style="animation-delay: 0.2s"></div>
+                                <div class="w-2 bg-emerald-400 rounded-full wave-bar" style="animation-delay: 0.5s"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: อิสลามศึกษา (Islamic Studies) -->
+                    <div class="showcase-slide flex items-center justify-center gap-4 sm:gap-8 px-4 sm:px-8" data-index="1">
+                        <svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 drop-shadow-lg">
+                            <circle cx="60" cy="60" r="50" fill="#065f46" opacity="0.6"/>
+                            <!-- Radiant Glow -->
+                            <circle cx="60" cy="40" r="24" fill="#facc15" opacity="0.25" class="glow-anim"/>
+                            <!-- Ustaz (Teacher) wearing Thobe and Turban/Kupiyah -->
+                            <path d="M 38,72 Q 38,54 60,54 Q 82,54 82,72 L 85,105 L 35,105 Z" fill="#f8fafc"/> <!-- White Thobe -->
+                            <circle cx="60" cy="42" r="12" fill="#fcd34d"/>
+                            <path d="M 48,40 Q 60,24 72,40 Z" fill="#ffffff"/> <!-- White Kupiyah/Imamah -->
+                            <path d="M 52,48 Q 60,58 68,48 Z" fill="#1e293b"/> <!-- Beard -->
+                            <!-- Rehal & Al-Quran -->
+                            <path d="M 42,88 L 60,78 L 78,88 L 60,96 Z" fill="#b45309"/>
+                            <path d="M 44,86 L 60,76 L 76,86" fill="none" stroke="#facc15" stroke-width="2"/>
+                            <rect x="46" y="72" width="13" height="10" rx="1" transform="rotate(-12 52 77)" fill="#fef08a"/>
+                            <rect x="61" y="72" width="13" height="10" rx="1" transform="rotate(12 67 77)" fill="#fef08a"/>
+                        </svg>
+                        <div class="text-left">
+                            <span class="text-xs sm:text-sm font-semibold text-yellow-400 tracking-wider uppercase">กิจกรรมไฮไลท์ 2/4</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">อิสลามศึกษา</h3>
+                            <p class="text-xs sm:text-sm text-emerald-200 mt-1">การกิรออาต อัลกุรอาน และตอบปัญหาศาสนา</p>
+                            <div class="mt-3 inline-flex items-center gap-2 text-yellow-200 text-sm font-semibold bg-emerald-900/80 px-3 py-1 rounded-full border border-yellow-400/30">
+                                <span>رَبِّ زِدْنِي عِلْمًا</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: วิทยาศาสตร์ (Science) -->
+                    <div class="showcase-slide flex items-center justify-center gap-4 sm:gap-8 px-4 sm:px-8" data-index="2">
+                        <svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 drop-shadow-lg">
+                            <circle cx="60" cy="60" r="50" fill="#065f46" opacity="0.6"/>
+                            <!-- Student Girl in Hijab & Lab Coat -->
+                            <path d="M 28,74 Q 28,56 46,56 Q 64,56 64,74 L 64,105 L 28,105 Z" fill="#ffffff"/> <!-- Lab Coat -->
+                            <path d="M 33,50 Q 33,32 46,32 Q 59,32 59,50 L 63,70 Q 46,76 29,70 Z" fill="#0284c7"/> <!-- Hijab -->
+                            <circle cx="46" cy="48" r="10" fill="#fde68a"/>
+                            <!-- Science Flask -->
+                            <path d="M 78,48 L 78,64 L 66,92 Q 65,98 71,98 L 95,98 Q 101,98 100,92 L 88,64 L 88,48 Z" fill="#38bdf8" opacity="0.85" stroke="#e0f2fe" stroke-width="2"/>
+                            <path d="M 70,84 L 96,84 L 99,92 Q 100,96 95,96 L 71,96 Q 66,96 67,92 Z" fill="#10b981"/>
+                            <!-- Animated Bubbles -->
+                            <circle cx="80" cy="78" r="3" fill="#fef08a" class="bubble" style="animation-delay: 0s"/>
+                            <circle cx="86" cy="82" r="2.5" fill="#ffffff" class="bubble" style="animation-delay: 0.7s"/>
+                            <circle cx="83" cy="75" r="2" fill="#facc15" class="bubble" style="animation-delay: 1.3s"/>
+                        </svg>
+                        <div class="text-left">
+                            <span class="text-xs sm:text-sm font-semibold text-yellow-400 tracking-wider uppercase">กิจกรรมไฮไลท์ 3/4</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">วิทยาศาสตร์</h3>
+                            <p class="text-xs sm:text-sm text-emerald-200 mt-1">การทดลอง นวัตกรรม และโครงงานวิทยาศาสตร์</p>
+                            <div class="mt-3 flex gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-sky-500/30 border border-sky-400/50 text-sky-200 text-xs">ฟิสิกส์</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 text-xs">เคมี</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-yellow-500/30 border border-yellow-400/50 text-yellow-200 text-xs">ชีววิทยา</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4: เทคโนโลยี (Technology) -->
+                    <div class="showcase-slide flex items-center justify-center gap-4 sm:gap-8 px-4 sm:px-8" data-index="3">
+                        <svg viewBox="0 0 120 120" class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 drop-shadow-lg">
+                            <circle cx="60" cy="60" r="50" fill="#065f46" opacity="0.6"/>
+                            <!-- Student Boy wearing Kupiyah -->
+                            <path d="M 30,74 Q 30,56 46,56 Q 62,56 62,74 L 62,105 L 30,105 Z" fill="#0284c7"/>
+                            <circle cx="46" cy="46" r="10.5" fill="#fcd34d"/>
+                            <path d="M 35,44 Q 46,30 57,44 Z" fill="#1e293b"/> <!-- Kupiyah -->
+                            <!-- Laptop / Hologram -->
+                            <rect x="64" y="64" width="38" height="24" rx="3" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                            <path d="M 58,88 L 108,88 L 104,94 L 62,94 Z" fill="#94a3b8"/>
+                            <!-- Glowing Code Lines -->
+                            <line x1="70" y1="71" x2="88" y2="71" stroke="#facc15" stroke-width="2.5" class="glow-anim"/>
+                            <line x1="70" y1="76" x2="94" y2="76" stroke="#34d399" stroke-width="2.5" class="glow-anim" style="animation-delay: 0.4s"/>
+                            <line x1="70" y1="81" x2="82" y2="81" stroke="#38bdf8" stroke-width="2.5" class="glow-anim" style="animation-delay: 0.8s"/>
+                            <!-- Floating Robot Icon / Gear -->
+                            <circle cx="88" cy="44" r="10" fill="#1e293b" stroke="#facc15" stroke-width="2" class="glow-anim"/>
+                            <circle cx="85" cy="43" r="1.5" fill="#38bdf8"/>
+                            <circle cx="91" cy="43" r="1.5" fill="#38bdf8"/>
+                            <line x1="88" y1="34" x2="88" y2="29" stroke="#facc15" stroke-width="2"/>
+                        </svg>
+                        <div class="text-left">
+                            <span class="text-xs sm:text-sm font-semibold text-yellow-400 tracking-wider uppercase">กิจกรรมไฮไลท์ 4/4</span>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white mt-0.5">เทคโนโลยีและนวัตกรรม</h3>
+                            <p class="text-xs sm:text-sm text-emerald-200 mt-1">หุ่นยนต์ โค้ดดิ้ง และสื่อสร้างสรรค์ยุคดิจิทัล</p>
+                            <div class="mt-3 inline-flex items-center gap-2 text-sky-300 text-xs sm:text-sm font-mono bg-slate-900/70 px-3 py-1 rounded-md border border-sky-400/30">
+                                <span>&lt;BIS_TALENT_2026 /&gt;</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Dots -->
+                    <div id="showcase-dots" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex gap-2">
+                        <span class="w-6 h-1.5 rounded-full bg-yellow-400 transition-all duration-300"></span>
+                        <span class="w-2 h-1.5 rounded-full bg-white/40 transition-all duration-300"></span>
+                        <span class="w-2 h-1.5 rounded-full bg-white/40 transition-all duration-300"></span>
+                        <span class="w-2 h-1.5 rounded-full bg-white/40 transition-all duration-300"></span>
+                    </div>
+                </div>
+
+                <div class="mt-3 inline-block px-5 py-1.5 rounded-full bg-yellow-400/20 border border-yellow-400/40 text-yellow-200 text-xs md:text-base">
+                    23-24 ธันวาคม 2569 • ณ โรงเรียนอิสลามบาเจาะวิทยา
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Left Side Fireworks Button (For guests/operator on the left) -->
+    <div id="left-controls" class="fixed bottom-4 left-4 z-30">
+        <button id="left-fireworks-btn" 
+                onclick="launchLeftFireworks()"
+                class="hidden px-5 py-3 bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-emerald-950 font-bold rounded-full text-sm md:text-base shadow-[0_0_20px_rgba(250,204,21,0.5)] border-2 border-yellow-200 transition transform active:scale-95 cursor-pointer flex items-center gap-2">
+            <span>🎆</span>
+            <span>ยิงพลุฝั่งซ้าย</span>
+        </button>
+    </div>
+
+    <!-- Operator Controls (Subtle at bottom right) -->
+    <div id="operator-controls" class="fixed bottom-4 right-4 z-30 flex flex-wrap items-center justify-end gap-2 opacity-50 hover:opacity-100 transition-opacity duration-300">
+        <input id="soundtrack-input" type="file" accept="audio/*" class="hidden" onchange="handleSoundtrackSelect(event)">
+        <button id="select-music-btn"
+                onclick="document.getElementById('soundtrack-input').click()"
+                class="px-3 py-2 bg-emerald-900/90 hover:bg-emerald-800 text-yellow-200 border border-yellow-400/50 font-medium rounded-full text-xs md:text-sm shadow-lg transition cursor-pointer">
+            🎵 เลือกซาวแทรก
+        </button>
+        <button id="toggle-music-btn"
+                onclick="toggleSoundtrack()"
+                class="px-3 py-2 bg-emerald-800/90 hover:bg-emerald-700 text-yellow-100 border border-yellow-400/40 font-medium rounded-full text-xs md:text-sm shadow-lg transition cursor-pointer">
+            ⏸️ พักเพลง
+        </button>
+        <button id="more-fireworks-btn" 
+                onclick="launchSalvo()"
+                class="hidden px-4 py-2 bg-yellow-500 hover:bg-yellow-400 text-emerald-950 font-semibold rounded-full text-sm shadow-lg transition cursor-pointer">
+            ยิงพลุเพิ่ม
+        </button>
+        <button id="reset-btn" 
+                onclick="resetCeremony()"
+                class="hidden px-4 py-2 bg-emerald-800/80 hover:bg-emerald-700 text-white border border-emerald-500/50 font-medium rounded-full text-sm shadow-lg transition cursor-pointer">
+            เริ่มใหม่
+        </button>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. Fireworks Canvas System
+        // ==========================================
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        let cw = window.innerWidth;
+        let ch = window.innerHeight;
+        canvas.width = cw;
+        canvas.height = ch;
+
+        window.addEventListener('resize', () => {
+            cw = window.innerWidth;
+            ch = window.innerHeight;
+            canvas.width = cw;
+            canvas.height = ch;
+        });
+
+        let fireworks = [];
+        let particles = [];
+        let isOpened = false;
+        let autoFireworkInterval = null;
+
+        // School colors + festive golds and whites
+        const colorPalettes = [
+            ['#facc15', '#fef08a', '#eab308', '#ffffff'], // Gold & White
+            ['#10b981', '#34d399', '#a7f3d0', '#facc15'], // Emerald & Gold
+            ['#f43f5e', '#fb7185', '#fef08a', '#ffffff'], // Rose & Gold
+            ['#38bdf8', '#7dd3fc', '#ffffff', '#facc15'], // Sky & Gold
+        ];
+
+        class Firework {
+            constructor(sx, sy, tx, ty) {
+                this.x = sx;
+                this.y = sy;
+                this.sx = sx;
+                this.sy = sy;
+                this.tx = tx;
+                this.ty = ty;
+                this.distanceToTarget = Math.hypot(tx - sx, ty - sy);
+                this.distanceTraveled = 0;
+                this.coordinates = [];
+                this.coordinateCount = 3;
+                while (this.coordinateCount--) {
+                    this.coordinates.push([this.x, this.y]);
+                }
+                this.angle = Math.atan2(ty - sy, tx - sx);
+                this.speed = 3;
+                this.acceleration = 1.04;
+                this.brightness = Math.random() * 20 + 60;
+                this.targetRadius = 1;
+            }
+
+            update(index) {
+                this.coordinates.pop();
+                this.coordinates.unshift([this.x, this.y]);
+
+                this.speed *= this.acceleration;
+                let vx = Math.cos(this.angle) * this.speed;
+                let vy = Math.sin(this.angle) * this.speed;
+                this.distanceTraveled = Math.hypot(this.x + vx - this.sx, this.y + vy - this.sy);
+
+                if (this.distanceTraveled >= this.distanceToTarget) {
+                    createParticles(this.tx, this.ty);
+                    playPopSound();
+                    fireworks.splice(index, 1);
+                } else {
+                    this.x += vx;
+                    this.y += vy;
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+                ctx.lineTo(this.x, this.y);
+                ctx.strokeStyle = `hsl(48, 100%, ${this.brightness}%)`;
+                ctx.lineWidth = 3;
+                ctx.stroke();
+            }
+        }
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.coordinates = [];
+                this.coordinateCount = 6;
+                while (this.coordinateCount--) {
+                    this.coordinates.push([this.x, this.y]);
+                }
+                this.angle = Math.random() * Math.PI * 2;
+                this.speed = Math.random() * 12 + 2;
+                this.friction = 0.95;
+                this.gravity = 1.2;
+                this.color = color;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.015 + 0.008;
+                this.size = Math.random() * 2.5 + 1.5;
+            }
+
+            update(index) {
+                this.coordinates.pop();
+                this.coordinates.unshift([this.x, this.y]);
+                this.speed *= this.friction;
+                this.x += Math.cos(this.angle) * this.speed;
+                this.y += Math.sin(this.angle) * this.speed + this.gravity;
+                this.alpha -= this.decay;
+
+                if (this.alpha <= this.decay) {
+                    particles.splice(index, 1);
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]);
+                ctx.lineTo(this.x, this.y);
+                ctx.strokeStyle = this.color;
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.lineWidth = this.size;
+                ctx.lineCap = 'round';
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+            }
+        }
+
+        function createParticles(x, y) {
+            const palette = colorPalettes[Math.floor(Math.random() * colorPalettes.length)];
+            const particleCount = 70 + Math.floor(Math.random() * 40);
+            for (let i = 0; i < particleCount; i++) {
+                const color = palette[Math.floor(Math.random() * palette.length)];
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function launchSingleFirework(targetX = null, targetY = null) {
+            const startX = cw * (0.2 + Math.random() * 0.6);
+            const startY = ch;
+            const tx = targetX !== null ? targetX : cw * (0.15 + Math.random() * 0.7);
+            const ty = targetY !== null ? targetY : ch * (0.1 + Math.random() * 0.45);
+            fireworks.push(new Firework(startX, startY, tx, ty));
+        }
+
+        function launchSalvo() {
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => launchSingleFirework(), i * 250);
+            }
+        }
+
+        function launchLeftFireworks() {
+            initAudio();
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    const startX = cw * (0.05 + Math.random() * 0.25);
+                    const startY = ch;
+                    const tx = cw * (0.08 + Math.random() * 0.35);
+                    const ty = ch * (0.12 + Math.random() * 0.4);
+                    fireworks.push(new Firework(startX, startY, tx, ty));
+                }, i * 180);
+            }
+        }
+
+        function animateLoop() {
+            requestAnimationFrame(animateLoop);
+            // Clear canvas with trail effect
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+            ctx.fillRect(0, 0, cw, ch);
+            ctx.globalCompositeOperation = 'lighter';
+
+            let i = fireworks.length;
+            while (i--) {
+                fireworks[i].draw();
+                fireworks[i].update(i);
+            }
+
+            let j = particles.length;
+            while (j--) {
+                particles[j].draw();
+                particles[j].update(j);
+            }
+        }
+
+        // Start animation loop and auto-play built-in soundtrack on load
+        window.onload = function() {
+            animateLoop();
+            initSoundtrackAutoplay();
+        };
+
+        // ==========================================
+        // 2. Synthesized Sound Effects (Tone.js)
+        // ==========================================
+        let deepBoomSynth = null;
+        let popSynth = null;
+        let crackleSynth = null;
+        let filterNode = null;
+        let fanfareSynth = null;
+
+        // ==========================================
+        // 2.1 Built-in Looping Soundtrack (Works on every device without external files)
+        // ==========================================
+        let bgMusicLoop = null;
+        let bgPadSynth = null;
+        let bgLeadSynth = null;
+        let bgBassSynth = null;
+        let isMusicPlaying = false;
+        let musicMutedByUser = false;
+        let autoplayUnlockAttached = false;
+        let customAudioPlayer = null;
+        let customAudioUrl = null;
+
+        const soundtrackPattern = [
+            { chord: ['C4', 'E4', 'G4'], lead: 'G5', bass: 'C2' },
+            { chord: ['C4', 'E4', 'G4'], lead: 'A5', bass: 'C2' },
+            { chord: ['A3', 'C4', 'E4'], lead: 'E5', bass: 'A1' },
+            { chord: ['A3', 'C4', 'E4'], lead: 'G5', bass: 'A1' },
+            { chord: ['F3', 'A3', 'C4'], lead: 'F5', bass: 'F1' },
+            { chord: ['F3', 'A3', 'C4'], lead: 'A5', bass: 'F1' },
+            { chord: ['G3', 'B3', 'D4'], lead: 'D5', bass: 'G1' },
+            { chord: ['G3', 'B3', 'D4'], lead: 'B4', bass: 'G1' },
+        ];
+        let soundtrackStep = 0;
+
+        function ensureSoundtrackSynths() {
+            if (!bgPadSynth) {
+                bgPadSynth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: 'sine' },
+                    envelope: { attack: 0.4, decay: 0.6, sustain: 0.5, release: 1.5 }
+                }).toDestination();
+                bgPadSynth.volume.value = -18;
+            }
+            if (!bgLeadSynth) {
+                bgLeadSynth = new Tone.Synth({
+                    oscillator: { type: 'triangle' },
+                    envelope: { attack: 0.05, decay: 0.3, sustain: 0.25, release: 0.8 }
+                }).toDestination();
+                bgLeadSynth.volume.value = -16;
+            }
+            if (!bgBassSynth) {
+                bgBassSynth = new Tone.MembraneSynth({
+                    pitchDecay: 0.04,
+                    octaves: 3,
+                    envelope: { attack: 0.01, decay: 0.4, sustain: 0.1, release: 0.6 }
+                }).toDestination();
+                bgBassSynth.volume.value = -15;
+            }
+        }
+
+        async function startSoundtrackEngine() {
+            if (musicMutedByUser) return;
+
+            if (customAudioPlayer) {
+                try {
+                    await customAudioPlayer.play();
+                    isMusicPlaying = true;
+                    updateMusicButton();
+                    return;
+                } catch (e) {}
+            }
+
+            await Tone.start();
+            ensureSoundtrackSynths();
+
+            if (!bgMusicLoop) {
+                bgMusicLoop = setInterval(() => {
+                    if (!isMusicPlaying || musicMutedByUser) return;
+                    const stepData = soundtrackPattern[soundtrackStep % soundtrackPattern.length];
+                    try {
+                        const now = Tone.now();
+                        bgPadSynth.triggerAttackRelease(stepData.chord, '1.2s', now);
+                        bgLeadSynth.triggerAttackRelease(stepData.lead, '0.7s', now + 0.15);
+                        bgBassSynth.triggerAttackRelease(stepData.bass, '0.8s', now);
+                    } catch (e) {}
+                    soundtrackStep++;
+                }, 1350);
+            }
+
+            isMusicPlaying = true;
+            updateMusicButton();
+        }
+
+        function initSoundtrackAutoplay() {
+            startSoundtrackEngine().catch(() => {
+                isMusicPlaying = false;
+                updateMusicButton();
+            });
+
+            if (!autoplayUnlockAttached) {
+                autoplayUnlockAttached = true;
+                const unlockOnce = async () => {
+                    if (musicMutedByUser) return;
+                    try {
+                        await startSoundtrackEngine();
+                        document.removeEventListener('pointerdown', unlockOnce);
+                        document.removeEventListener('keydown', unlockOnce);
+                    } catch (e) {}
+                };
+                document.addEventListener('pointerdown', unlockOnce, { once: true });
+                document.addEventListener('keydown', unlockOnce, { once: true });
+            }
+        }
+
+        async function toggleSoundtrack() {
+            if (isMusicPlaying) {
+                musicMutedByUser = true;
+                isMusicPlaying = false;
+                if (customAudioPlayer) {
+                    customAudioPlayer.pause();
+                }
+                updateMusicButton();
+            } else {
+                musicMutedByUser = false;
+                await startSoundtrackEngine();
+            }
+        }
+
+        function handleSoundtrackSelect(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            if (customAudioUrl) {
+                URL.revokeObjectURL(customAudioUrl);
+            }
+            customAudioUrl = URL.createObjectURL(file);
+
+            if (!customAudioPlayer) {
+                customAudioPlayer = new Audio();
+                customAudioPlayer.loop = true;
+                customAudioPlayer.volume = 0.85;
+            } else {
+                customAudioPlayer.pause();
+            }
+
+            customAudioPlayer.src = customAudioUrl;
+            musicMutedByUser = false;
+            isMusicPlaying = true;
+            customAudioPlayer.play().catch(() => {});
+            updateMusicButton();
+        }
+
+        function updateMusicButton() {
+            const btn = document.getElementById('toggle-music-btn');
+            if (!btn) return;
+            btn.textContent = isMusicPlaying ? '⏸️ พักเพลง' : '▶️ เล่นเพลง';
+        }
+
+        async function initAudio() {
+            await Tone.start();
+            if (!deepBoomSynth) {
+                // 1. เสียงพลุลูกใหญ่ ทุ้ม แน่น (Deep Boom)
+                deepBoomSynth = new Tone.MembraneSynth({
+                    pitchDecay: 0.08,
+                    octaves: 6,
+                    oscillator: { type: 'sine' },
+                    envelope: { attack: 0.005, decay: 0.4, sustain: 0.01, release: 0.8 }
+                }).toDestination();
+                deepBoomSynth.volume.value = -8;
+
+                // 2. เสียงพลุแตกตัวกลางอากาศ (Crisp Pop / Burst)
+                filterNode = new Tone.Filter(1200, "lowpass").toDestination();
+                popSynth = new Tone.NoiseSynth({
+                    noise: { type: 'pink' },
+                    envelope: { attack: 0.005, decay: 0.3, sustain: 0 }
+                }).connect(filterNode);
+                popSynth.volume.value = -10;
+
+                // 3. เสียงสะเก็ดไฟแตกซ่าๆ (Crackle / Sparkle)
+                crackleSynth = new Tone.NoiseSynth({
+                    noise: { type: 'white' },
+                    envelope: { attack: 0.002, decay: 0.08, sustain: 0 }
+                }).toDestination();
+                crackleSynth.volume.value = -18;
+            }
+            if (!fanfareSynth) {
+                // Grand brassy chord for opening fanfare
+                fanfareSynth = new Tone.PolySynth(Tone.Synth, {
+                    oscillator: { type: 'triangle' },
+                    envelope: { attack: 0.1, decay: 0.5, sustain: 0.4, release: 2 }
+                }).toDestination();
+                fanfareSynth.volume.value = -8;
+            }
+        }
+
+        function playPopSound() {
+            if (!popSynth || !deepBoomSynth || !crackleSynth) return;
+            try {
+                const now = Tone.now();
+                const type = Math.floor(Math.random() * 4); // สุ่มเสียง 4 รูปแบบ
+
+                if (type === 0) {
+                    // แบบที่ 1: ตูมใหญ่ทุ้มแน่น + เสียงแตกตัว
+                    const pitch = ['C1', 'D1', 'E1', 'F1'][Math.floor(Math.random() * 4)];
+                    deepBoomSynth.triggerAttackRelease(pitch, '8n', now);
+                    filterNode.frequency.setValueAtTime(600 + Math.random() * 400, now);
+                    popSynth.triggerAttackRelease('8n', now);
+                } else if (type === 1) {
+                    // แบบที่ 2: เสียงระเบิดกังวานใส + สะเก็ดไฟแตกตามหลัง
+                    filterNode.frequency.setValueAtTime(1500 + Math.random() * 1000, now);
+                    popSynth.triggerAttackRelease('16n', now);
+                    for (let i = 0; i < 3; i++) {
+                        crackleSynth.triggerAttackRelease('32n', now + 0.1 + (i * 0.06) + Math.random() * 0.04);
+                    }
+                } else if (type === 2) {
+                    // แบบที่ 3: เสียงป็อปสั้นๆ แบบซ้อนกัน 2 จังหวะ
+                    filterNode.frequency.setValueAtTime(900 + Math.random() * 800, now);
+                    popSynth.triggerAttackRelease('16n', now);
+                    popSynth.triggerAttackRelease('32n', now + 0.12);
+                } else {
+                    // แบบที่ 4: เสียงประทัดประกายไฟระยิบระยับ
+                    deepBoomSynth.triggerAttackRelease('G1', '16n', now);
+                    for (let i = 0; i < 4; i++) {
+                        crackleSynth.triggerAttackRelease('32n', now + 0.05 + (i * 0.05));
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function playOpeningFanfare() {
+            if (fanfareSynth) {
+                try {
+                    const now = Tone.now();
+                    // Regal C major arpeggio / fanfare
+                    fanfareSynth.triggerAttackRelease('C4', '4n', now);
+                    fanfareSynth.triggerAttackRelease('E4', '4n', now + 0.15);
+                    fanfareSynth.triggerAttackRelease('G4', '4n', now + 0.3);
+                    fanfareSynth.triggerAttackRelease(['C4', 'E4', 'G4', 'C5'], '1m', now + 0.5);
+                } catch (e) {}
+            }
+        }
+
+        // ==========================================
+        // 3. Ceremony Trigger Logic
+        // ==========================================
+        let showcaseInterval = null;
+        let currentSlide = 0;
+
+        function startShowcaseCarousel() {
+            const slides = document.querySelectorAll('.showcase-slide');
+            const dots = document.querySelectorAll('#showcase-dots span');
+            if (!slides.length) return;
+
+            currentSlide = 0;
+            const updateSlide = (idx) => {
+                slides.forEach((s, i) => {
+                    s.classList.toggle('active', i === idx);
+                });
+                dots.forEach((d, i) => {
+                    if (i === idx) {
+                        d.className = 'w-6 h-1.5 rounded-full bg-yellow-400 transition-all duration-300';
+                    } else {
+                        d.className = 'w-2 h-1.5 rounded-full bg-white/40 transition-all duration-300';
+                    }
+                });
+            };
+
+            updateSlide(0);
+            clearInterval(showcaseInterval);
+            showcaseInterval = setInterval(() => {
+                currentSlide = (currentSlide + 1) % slides.length;
+                updateSlide(currentSlide);
+            }, 3500);
+        }
+
+        async function triggerOpeningCeremony() {
+            await initAudio();
+
+            if (!isOpened) {
+                isOpened = true;
+                
+                // Play fanfare
+                playOpeningFanfare();
+
+                // Ensure built-in soundtrack keeps playing seamlessly
+                if (!isMusicPlaying && !musicMutedByUser) {
+                    await startSoundtrackEngine();
+                }
+
+                // Update UI elements
+                document.getElementById('pre-open-header').classList.add('opacity-0', 'scale-95', 'hidden');
+                document.getElementById('press-prompt').classList.add('hidden');
+                document.getElementById('post-open-message').classList.remove('hidden');
+                
+                // Start animated video-like showcase
+                startShowcaseCarousel();
+
+                // Show operator controls
+                document.getElementById('left-fireworks-btn').classList.remove('hidden');
+                document.getElementById('more-fireworks-btn').classList.remove('hidden');
+                document.getElementById('reset-btn').classList.remove('hidden');
+                document.getElementById('toggle-music-btn').classList.remove('hidden');
+
+                // Grand opening salvo
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(() => launchSingleFirework(), i * 200);
+                }
+
+                // Continuous gentle fireworks
+                autoFireworkInterval = setInterval(() => {
+                    if (Math.random() < 0.75) {
+                        launchSingleFirework();
+                    }
+                }, 900);
+            } else {
+                // If president clicks logo again after opening, launch extra salvo!
+                launchSalvo();
+            }
+        }
+
+        function resetCeremony() {
+            isOpened = false;
+            clearInterval(autoFireworkInterval);
+            clearInterval(showcaseInterval);
+            fireworks = [];
+            particles = [];
+            ctx.clearRect(0, 0, cw, ch);
+
+            // Keep soundtrack looping continuously until the app is closed
+
+            document.getElementById('pre-open-header').classList.remove('opacity-0', 'scale-95', 'hidden');
+            document.getElementById('press-prompt').classList.remove('hidden');
+            document.getElementById('post-open-message').classList.add('hidden');
+            document.getElementById('left-fireworks-btn').classList.add('hidden');
+            document.getElementById('more-fireworks-btn').classList.add('hidden');
+            document.getElementById('reset-btn').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
